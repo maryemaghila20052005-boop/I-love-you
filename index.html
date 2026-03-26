@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Message</title>
+<style>
+  /* خلفية وردي خفيف */
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffe6f0;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', sans-serif;
+    user-select: none;
+  }
+
+  /* رسالة مخفية أولاً */
+  #message {
+    display: none;
+    font-size: 2rem;
+    color: #ff3366;
+    text-align: center;
+    filter: pixelate(2px);
+  }
+
+  /* زرار */
+  #showBtn {
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    border: none;
+    background-color: #ff99cc;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 2px 2px 8px #ff6699;
+    transition: transform 0.2s;
+  }
+  #showBtn:hover {
+    transform: scale(1.1);
+  }
+
+  /* القلوب الطايرة */
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    color: #ff3366;
+    animation: floatUp 4s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.8; }
+    50% { transform: translateY(-200px) scale(1.2); opacity: 1; }
+    100% { transform: translateY(-400px) scale(0.8); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- الزرار -->
+<button id="showBtn">Click me 💖</button>
+
+<!-- الرسالة -->
+<div id="message">I just wanna tell that i love you so much myyy handsome man 💖💖💖</div>
+
+<script>
+  const btn = document.getElementById('showBtn');
+  const msg = document.getElementById('message');
+
+  btn.addEventListener('click', () => {
+    msg.style.display = 'block';
+    btn.style.display = 'none';
+
+    // نطلع قلوب تتطاير كل ثانية
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+      heart.textContent = '💖';
+      document.body.appendChild(heart);
+
+      // نحذف القلب بعد 4 ثواني عشان ما يثقل الصفحة
+      setTimeout(() => heart.remove(), 4000);
+    }, 200);
+  });
+</script>
+
+</body>
+</html>
